@@ -22,7 +22,10 @@ module.exports = defineConfig({
     video: 'retain-on-failure',
     headless: false,
     slowMo: 500,
+    navigationTimeout: 60000,
+    actionTimeout: 30000,
   },
+  timeout: 60000,
 
   projects: [
     {

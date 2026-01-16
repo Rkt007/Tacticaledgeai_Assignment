@@ -21,7 +21,7 @@ test.describe('GitHub Repository UI Tests - VSCode', () => {
   test('Repository page loads with correct metadata', async ({ page }) => {
     try {
       logNavigation(testLogger, baseUrl);
-      await page.goto(baseUrl, { waitUntil: 'networkidle' });
+      await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
       // Verify repository name
       logStep(testLogger, 'Verifying repository name');
@@ -69,7 +69,7 @@ test.describe('GitHub Repository UI Tests - VSCode', () => {
   test('Code navigation - Click src folder and verify breadcrumb', async ({ page }) => {
     try {
       logNavigation(testLogger, baseUrl);
-      await page.goto(baseUrl, { waitUntil: 'networkidle' });
+      await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
       // Click on "Code" tab to ensure we're in the right view
       logStep(testLogger, 'Clicking on Code tab');
@@ -92,7 +92,7 @@ test.describe('GitHub Repository UI Tests - VSCode', () => {
         await page.waitForLoadState('networkidle');
       } else {
         logStep(testLogger, 'Src folder not found in current view, navigating directly');
-        await page.goto(`${baseUrl}/tree/main/src`, { waitUntil: 'networkidle' });
+        await page.goto(`${baseUrl}/tree/main/src`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       }
 
       // Verify URL contains "src"
@@ -120,7 +120,7 @@ test.describe('GitHub Repository UI Tests - VSCode', () => {
   test('Open TypeScript file and verify code visibility', async ({ page }) => {
     try {
       logNavigation(testLogger, baseUrl);
-      await page.goto(`${baseUrl}/tree/main/src`, { waitUntil: 'networkidle' });
+      await page.goto(`${baseUrl}/tree/main/src`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
       // Find a TypeScript file
       logStep(testLogger, 'Searching for TypeScript file');
@@ -170,7 +170,7 @@ test.describe('GitHub Repository UI Tests - VSCode', () => {
   test('Repository metadata - About section and license', async ({ page }) => {
     try {
       logNavigation(testLogger, baseUrl);
-      await page.goto(baseUrl, { waitUntil: 'networkidle' });
+      await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
       // Check for About section in sidebar
       logStep(testLogger, 'Checking for About section');
